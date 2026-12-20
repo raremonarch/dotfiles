@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Show whether the $HOME config repo (dotfiles) needs syncing, for Waybar.
 #   config [ ●3 ↑2 ↓2 ? ]
 #     ●N  tracked files changed locally (modified, staged, deleted)

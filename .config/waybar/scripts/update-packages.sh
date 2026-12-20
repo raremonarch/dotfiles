@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 STATE_FILE=/tmp/waybar-pkg-state
 
 if [ "$(cat "$STATE_FILE" 2>/dev/null)" = "err" ]; then

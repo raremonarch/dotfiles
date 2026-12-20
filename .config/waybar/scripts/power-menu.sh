@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Single rofi power menu for waybar. No confirmation — the menu choice is the action.
 
 _is_systemd() { [ "$(ps -o comm= -p 1 2>/dev/null)" = "systemd" ]; }

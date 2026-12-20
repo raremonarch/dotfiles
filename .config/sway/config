@@ -66,10 +66,9 @@ gaps {
 floating_modifier $mod normal
 
 exec copyq
-# Audio stack (lemurs bypasses the systemd user session that would socket-activate PipeWire)
-exec pipewire
-exec pipewire-pulse
-exec wireplumber
+# Audio stack. start-pipewire.sh no-ops when systemd already owns it (NixOS)
+# and starts pipewire, pipewire-pulse, and wireplumber under lemurs (Artix).
+exec ~/.config/scripts/start-pipewire.sh
 # SSH agent, bound to a fixed socket so rofi/waypipe launchers can find it
 # (lemurs bypasses the systemd/PAM integration that would normally auto-launch and unlock one;
 # run `ssh-add ~/.ssh/ed25519` once per login to unlock it)

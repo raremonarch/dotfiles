@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Emit network status JSON for waybar's custom module.
 # Resolves the active interface from the default route so it works
 # regardless of interface naming or connection type (wifi/ethernet).

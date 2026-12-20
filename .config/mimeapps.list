@@ -31,6 +31,7 @@ application/pdf=firefox.desktop
 x-scheme-handler/msteams=teams-for-linux.desktop
 x-scheme-handler/grokbot=grok-bot.desktop
 x-scheme-handler/sand=grok-bot.desktop
+x-scheme-handler/web+msteams=teams-for-linux.desktop
 
 [Added Associations]
 application/x-shellscript=code.desktop;
@@ -61,3 +62,4 @@ application/pdf=firefox.desktop;
 x-scheme-handler/msteams=teams-for-linux.desktop;
 x-scheme-handler/grokbot=grok-bot.desktop;
 x-scheme-handler/sand=grok-bot.desktop;
+x-scheme-handler/web+msteams=teams-for-linux.desktop;

@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Select audio input source via rofi and set as default,
 # also moving any active streams to the new source.
 

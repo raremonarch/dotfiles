@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Outputs the given monitor's layout name as waybar JSON.
 # Usage: mango-layout.sh <monitor-name>
 # Fires on layout changes and monitor focus switches.

@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 command -v checkupdates >/dev/null 2>&1 || exit 0
 
 STATE_FILE=/tmp/waybar-pkg-state

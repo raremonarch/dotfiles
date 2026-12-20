@@ -300,11 +300,9 @@ spawn-at-startup "copyq"
 // Mount hermes-code over sshfs (reconnect option keeps it alive across drops)
 spawn-sh-at-startup "~/.config/scripts/mount-hermes-code.sh"
 
-// Audio stack (started here because lemurs bypasses the systemd user session that would socket-activate PipeWire)
-spawn-at-startup "pipewire"
-spawn-at-startup "pipewire-pulse"
-// wireplumber exits if pipewire's socket isn't up yet, so wait for it (max 5s)
-spawn-sh-at-startup "for i in $(seq 50); do [ -S \"$XDG_RUNTIME_DIR/pipewire-0\" ] && break; sleep 0.1; done; exec wireplumber"
+// Audio stack. start-pipewire.sh no-ops when systemd already owns it (NixOS)
+// and starts pipewire, pipewire-pulse, and wireplumber under lemurs (Artix).
+spawn-sh-at-startup "~/.config/scripts/start-pipewire.sh"
 
 // SSH agent, bound to a fixed socket so rofi/waypipe launchers can find it
 // (started here because lemurs bypasses the systemd/PAM integration that would normally
@@ -323,8 +321,11 @@ spawn-at-startup "mako"
 // System tray / autostart apps (started here because lemurs bypasses xdg-desktop-autostart.target)
 spawn-at-startup "synology-drive" "autostart"
 spawn-at-startup "discord" "--start-minimized"
-spawn-at-startup "teams-for-linux" "--minimized"
-spawn-at-startup "grok-bot"
+// Teams picks the minimize flag this install understands.
+// Grok starts hidden (--opened-at-login). The script skips that when
+// systemd will already run an enabled autostart entry.
+spawn-sh-at-startup "~/.config/scripts/start-teams.sh"
+spawn-sh-at-startup "~/.config/scripts/start-grok-bot.sh"
 
 // To run a shell command (with variables, pipes, etc.), use spawn-sh-at-startup:
 // spawn-sh-at-startup "qs -c ~/source/qs/MyAwesomeShell"

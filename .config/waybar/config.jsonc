@@ -69,8 +69,7 @@
         "rotate": 0
     },
     "tray": {
-        "spacing": 4,
-        "ignore-list": ["Grok Bot_status_icon_1"]
+        "spacing": 4
     },
     "custom/network": {
         "exec": "~/.config/waybar/scripts/network.sh",
@@ -102,7 +101,9 @@
         "format": "⏻",
         "tooltip": true,
         "tooltip-format": "Power menu",
-        "on-click": "~/.config/waybar/scripts/power-menu.sh"
+        // Wait out the click. Opening rofi on the press makes its click-to-exit
+        // treat the button release as a click outside, and the menu vanishes.
+        "on-click": "sleep 0.15; ~/.config/waybar/scripts/power-menu.sh"
     },
     "custom/window-name": {
         "exec": "~/.config/waybar/scripts/niri-window.sh",

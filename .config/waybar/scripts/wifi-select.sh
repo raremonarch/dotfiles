@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Select a WiFi network via rofi and connect via NetworkManager.
 
 WAYBAR_SIGNAL=9

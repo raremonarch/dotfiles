@@ -14,11 +14,9 @@ copyq &
 # Mount hermes-code over sshfs (reconnect option keeps it alive across drops)
 ~/.config/scripts/mount-hermes-code.sh &
 
-# Audio stack (started here because lemurs bypasses the systemd user session that would socket-activate PipeWire)
-pipewire &
-pipewire-pulse &
-# wireplumber exits if pipewire's socket isn't up yet, so wait for it (max 5s)
-(for i in $(seq 50); do [ -S "$XDG_RUNTIME_DIR/pipewire-0" ] && break; sleep 0.1; done; exec wireplumber) &
+# Audio stack. start-pipewire.sh no-ops when systemd already owns it (NixOS)
+# and starts pipewire, pipewire-pulse, and wireplumber under lemurs (Artix).
+~/.config/scripts/start-pipewire.sh &
 
 # SSH agent, bound to a fixed socket so rofi/waypipe launchers can find it
 # (lemurs bypasses the systemd/PAM integration that would normally auto-launch and unlock one;
@@ -37,5 +35,5 @@ mako &
 # System tray / autostart apps (started here because lemurs bypasses xdg-desktop-autostart.target)
 synology-drive autostart &
 discord --start-minimized &
-teams-for-linux --minimized --ozone-platform=wayland &
+~/.config/scripts/start-teams.sh --ozone-platform=wayland &
 

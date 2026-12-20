@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Emit the focused window app/command as waybar JSON, updating live from niri's event stream.
 # For terminals (Alacritty), walks the process tree to find the running command rather than
 # using the window title (which programs like Claude Code override with their own strings).
